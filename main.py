@@ -12,6 +12,10 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(here, "line.txt"), "r", encoding="utf-8") as f:
         joke = f.read().strip()
+    if not joke:
+        raise SystemExit("line.txt is empty")
+    if len(joke) >= 200:
+        raise SystemExit("joke must be under 200 characters")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
